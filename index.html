@@ -133,7 +133,8 @@ I also don't know how many times I might have hurt you without realising it. If 
 Wishing you a wonderful New Year ahead! May you achieve great success, fulfil all your dreams and make your parents proud.
 
 Keep smiling and stay the same amazing person you are!`;
-const MESSAGE      = "A bouquet to brighten your day - Wishing you a happy New Year!";
+const MESSAGE      = `I coded this sakura bouquet petal by petal - hope it makes you smile! 🌸
+A bouquet to brighten your day - Wishing you a happy New Year!`;
 const SHOW_TEXT    = true;
 const WINDOW_TITLE = "A Special Surprise";
 const THEME        = "sakura";   // "sakura", "crimson" or "ivory"
@@ -684,17 +685,17 @@ function textTexture(){
   const c=document.createElement("canvas");c.width=W;c.height=110;
   const x=c.getContext("2d");
   x.textBaseline="top";
-  const chars=[...MESSAGE.trim()];
-  let fontSize=30,ws,total;
+  x.textAlign="center";
+  const lines=MESSAGE.trim().split(/\r?\n/);
+  let fontSize=30,widths;
   do{
     x.font=`${fontSize}px "Playfair Display", Georgia, serif`;
-    ws=chars.map(ch=>x.measureText(ch).width);
-    total=ws.reduce((a,b)=>a+b,0)+1.6*Math.max(0,chars.length-1);
-    if(total<=W-80||fontSize<=18)break;
+    widths=lines.map(line=>x.measureText(line).width);
+    if(Math.max(...widths)<=W-80||fontSize<=18)break;
     fontSize-=2;
   }while(true);
-  const textY=(110-fontSize)/2;
-  const draw=(shift)=>{let px=(W-total)/2;chars.forEach((ch,i)=>{x.fillText(ch,px,textY+shift);px+=ws[i]+1.6})};
+  const lineHeight=fontSize+12,textY=(110-lineHeight*lines.length)/2;
+  const draw=(shift)=>lines.forEach((line,i)=>x.fillText(line,W/2,textY+i*lineHeight+shift));
   const rgba=(a,al)=>`rgba(${a[0]},${a[1]},${a[2]},${al})`;
   // glow: draw off-canvas and keep only its shadow
   x.fillStyle="#000";x.shadowColor=rgba(C.glow,0.6);x.shadowBlur=13;x.shadowOffsetY=500;draw(-500);
